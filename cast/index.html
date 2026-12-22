@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAST: revisión de animación</title>
+<meta name="description" content="Revisa la animación de tus personajes fotograma a fotograma, con notas y salida a vídeo.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23bd3229'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23fff'/%3E%3Crect x='3' y='14' width='6' height='4' rx='2' fill='%23fff'/%3E%3Crect x='23' y='14' width='6' height='4' rx='2' fill='%23fff'/%3E%3C/svg%3E">
+<script>try{for(const k of Object.keys(localStorage))if(k.startsWith('moviola-')){const n='cast-'+k.slice(8),v=localStorage.getItem(k);localStorage.removeItem(k);try{if(localStorage.getItem(n)===null)localStorage.setItem(n,v)}catch{localStorage.setItem(k,v)}}}catch{}try{const m=localStorage.getItem('cast-modo');if(m)document.documentElement.dataset.theme=m;const r=document.documentElement,g=JSON.parse(localStorage.getItem('cast-paneles'))||{};for(const k in g){if(g[k].cerrado)r.setAttribute('data-'+k+'-cerrado','');if(g[k].cerrado||g[k].t)r.style.setProperty('--cast-p-'+k,(g[k].cerrado?0:g[k].t)+'px')}}catch{}</script>
+<link rel="stylesheet" href="css/syx-cast.css">
+<link rel="stylesheet" href="css/app.css">
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<a class="syx-skip-link" href="#mesa">Saltar a la mesa</a>
+<div class="org-app-shell org-app-shell--full">
+  <header class="org-app-shell__header">
+    <h1 class="cast-marca">CAST</h1>
+    <p class="cast-lema">Revisión de animación, fotograma a fotograma</p>
+    <div class="org-app-shell__actions">
+      <label class="atom-switch"><input class="atom-switch__input" type="checkbox" role="switch" id="oscuro"><span class="atom-switch__slider" aria-hidden="true"></span><span class="atom-switch__label">Sala oscura</span></label>
+    </div>
+  </header>
+
+  <div class="org-app-shell__sidebar" id="p-lateral"><div class="cast-lateral">
+    <nav class="cast-grupo" aria-labelledby="t-personajes">
+      <h2 class="cast-grupo__titulo" id="t-personajes">Personajes</h2>
+      <ul class="cast-reparto" id="personajes"></ul>
+    </nav>
+    <nav class="cast-grupo" aria-labelledby="t-planos">
+      <h2 class="cast-grupo__titulo" id="t-planos">Planos</h2>
+      <ul class="org-app-shell__nav" id="planos"></ul>
+    </nav>
+    <section class="cast-grupo" aria-labelledby="t-compases">
+      <h2 class="cast-grupo__titulo" id="t-compases">Compases</h2>
+      <ol class="cast-lista cast-lista--tira" id="compases"></ol>
+    </section>
+    <details class="mol-disclosure cast-atajos">
+      <summary class="mol-disclosure__summary">Atajos de teclado</summary>
+      <div class="mol-disclosure__content">
+        <p><label class="atom-switch"><input class="atom-switch__input" type="checkbox" role="switch" id="atajos" checked><span class="atom-switch__slider" aria-hidden="true"></span><span class="atom-switch__label">Activados</span></label></p>
+        <p>Espacio: reproducir o parar.<br>Flechas: un fotograma.<br>Mayúsculas y flechas: de clave en clave.<br>I y F: tramo desde aquí y hasta aquí.<br>N: escribir una nota.<br>C: papel cebolla.<br>1 a 4: cámaras.</p>
+      </div>
+    </details>
+  </div></div>
+
+  <main class="org-app-shell__main" id="mesa" tabindex="-1">
+    <div class="cast-mesa">
+      <div class="cast-tirador cast-tirador--lateral" id="tira-lateral" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Ancho del panel de personajes" aria-controls="p-lateral" title="Arrastra para cambiar el ancho. Doble clic: tamaño inicial"></div>
+      <div class="cast-barra cast-barra--vista" role="group" aria-label="Vista">
+        <fieldset class="cast-opciones">
+          <legend class="cast-opciones__titulo">Cámara</legend>
+          <div class="cast-opciones__pista" data-opciones="camara">
+            <label class="cast-opciones__opcion"><input class="cast-opciones__radio" type="radio" name="camara" value="frente" checked>Frente</label>
+            <label class="cast-opciones__opcion"><input class="cast-opciones__radio" type="radio" name="camara" value="tres" aria-label="Tres cuartos">3/4</label>
+            <label class="cast-opciones__opcion"><input class="cast-opciones__radio" type="radio" name="camara" value="perfil">Perfil</label>
+            <label class="cast-opciones__opcion"><input class="cast-opciones__radio" type="radio" name="camara" value="cara">Cara</label>
+            <label class="cast-opciones__opcion"><input class="cast-opciones__radio" type="radio" name="camara" value="libre">Libre</label>
+          </div>
+        </fieldset>
+        <fieldset class="cast-opciones">
+          <legend class="cast-opciones__titulo">Dibujo</legend>
+          <div class="cast-opciones__pista" data-opciones="dibujo">
+            <label class="cast-opciones__opcion"><input class="cast-opciones__radio" type="radio" name="dibujo" value="color" checked>Color</label>
+            <label class="cast-opciones__opcion"><input class="cast-opciones__radio" type="radio" name="dibujo" value="linea">Línea</label>
+            <label class="cast-opciones__opcion"><input class="cast-opciones__radio" type="radio" name="dibujo" value="silueta">Silueta</label>
+            <label class="cast-opciones__opcion"><input class="cast-opciones__radio" type="radio" name="dibujo" value="malla">Malla</label>
+          </div>
+        </fieldset>
+        <label class="atom-switch"><input class="atom-switch__input" type="checkbox" role="switch" id="cebolla"><span class="atom-switch__slider" aria-hidden="true"></span><span class="atom-switch__label">Papel cebolla</span></label>
+        <label class="atom-switch"><input class="atom-switch__input" type="checkbox" role="switch" id="arco"><span class="atom-switch__slider" aria-hidden="true"></span><span class="atom-switch__label" title="Recorrido de la nariz, un punto por fotograma">Arco</span></label>
+        <label class="atom-switch"><input class="atom-switch__input" type="checkbox" role="switch" id="voz" checked><span class="atom-switch__slider" aria-hidden="true"></span><span class="atom-switch__label">Voz</span></label>
+      </div>
+
+      <section class="cast-escena" id="p-escena" aria-label="Escena">
+        <div class="cast-escena__troquel" aria-hidden="true"><span class="cast-escena__agujero"></span><span class="cast-escena__agujero cast-escena__agujero--centro"></span><span class="cast-escena__agujero"></span></div>
+        <canvas class="cast-escena__lienzo" id="lienzo" tabindex="0" role="img" aria-label="Personaje en 3D. Arrastra para girar la cámara y usa la rueda para acercarte."></canvas>
+        <p class="cast-escena__leyenda" id="leyenda" hidden><span><span class="cast-escena__muestra cast-escena__muestra--pasado"></span>Antes</span><span><span class="cast-escena__muestra"></span>Después</span></p>
+        <p class="cast-escena__espera" id="espera" role="status">Cargando el personaje…</p>
+      </section>
+      <div class="cast-tirador cast-tirador--carta" id="tira-carta" role="separator" tabindex="0" aria-orientation="horizontal" aria-label="Alto del panel inferior" aria-controls="p-carta" title="Arrastra para cambiar el alto. Doble clic: tamaño inicial"></div>
+      <div class="cast-barra cast-barra--transporte" role="group" aria-label="Reproducción">
+        <p class="cast-contador"><span class="cast-contador__cifra" id="c-f">0</span><span class="cast-contador__resto"><span id="c-resto"></span><span id="c-blender"></span></span></p>
+        <div class="mol-btn-group">
+          <button class="atom-btn atom-btn--tertiary atom-btn--size-sm atom-btn--circle" type="button" id="t-clave-ant" aria-label="Clave anterior" title="Clave anterior"><span class="atom-icon atom-icon--lc-chevrons-left" aria-hidden="true"></span></button>
+          <button class="atom-btn atom-btn--tertiary atom-btn--size-sm atom-btn--circle" type="button" id="t-ant" aria-label="Fotograma anterior" title="Fotograma anterior"><span class="atom-icon atom-icon--lc-chevron-left" aria-hidden="true"></span></button>
+          <button class="atom-btn atom-btn--primary atom-btn--filled atom-btn--circle cast-play" type="button" id="t-play" aria-label="Reproducir" title="Reproducir"><svg class="cast-glifo" viewBox="0 0 16 16" aria-hidden="true"><path id="t-glifo" d="M3 1l11 7-11 7z"/></svg></button>
+          <button class="atom-btn atom-btn--tertiary atom-btn--size-sm atom-btn--circle" type="button" id="t-sig" aria-label="Fotograma siguiente" title="Fotograma siguiente"><span class="atom-icon atom-icon--lc-chevron-right" aria-hidden="true"></span></button>
+          <button class="atom-btn atom-btn--tertiary atom-btn--size-sm atom-btn--circle" type="button" id="t-clave-sig" aria-label="Clave siguiente" title="Clave siguiente"><span class="atom-icon atom-icon--lc-chevrons-right" aria-hidden="true"></span></button>
+        </div>
+        <fieldset class="cast-opciones">
+          <legend class="cast-opciones__titulo">Velocidad</legend>
+          <div class="cast-opciones__pista" data-opciones="velocidad">
+            <label class="cast-opciones__opcion"><input class="cast-opciones__radio" type="radio" name="velocidad" value="0.25">25 %</label>
+            <label class="cast-opciones__opcion"><input class="cast-opciones__radio" type="radio" name="velocidad" value="0.5">50 %</label>
+            <label class="cast-opciones__opcion"><input class="cast-opciones__radio" type="radio" name="velocidad" value="1" checked>100 %</label>
+          </div>
+        </fieldset>
+        <label class="atom-switch"><input class="atom-switch__input" type="checkbox" role="switch" id="bucle" checked><span class="atom-switch__slider" aria-hidden="true"></span><span class="atom-switch__label">En bucle</span></label>
+        <div class="mol-btn-group" role="group" aria-label="Tramo">
+          <button class="atom-btn atom-btn--tertiary atom-btn--size-sm" type="button" id="m-entrada" title="El tramo empieza en este fotograma (I)">Desde aquí</button>
+          <button class="atom-btn atom-btn--tertiary atom-btn--size-sm" type="button" id="m-salida" title="El tramo acaba en este fotograma (F)">Hasta aquí</button>
+          <button class="atom-btn atom-btn--tertiary atom-btn--size-sm" type="button" id="m-todo" title="Quitar el tramo y volver al plano completo" disabled>Todo</button>
+        </div>
+      </div>
+
+      <section class="cast-carta" id="p-carta" aria-label="Carta de rodaje">
+        <div class="cast-carta__filas" id="carta"></div>
+      </section>
+
+      <div class="cast-tirador cast-tirador--notas" id="tira-notas" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Ancho del panel de notas" aria-controls="p-notas" title="Arrastra para cambiar el ancho. Doble clic: tamaño inicial"></div>
+      <aside class="cast-panel" id="p-notas" aria-label="Notas y salida">
+        <section class="cast-panel__bloque cast-panel__bloque--notas" aria-labelledby="t-notas">
+          <h2 class="cast-grupo__titulo cast-grupo__titulo--oculto" id="t-notas">Notas</h2>
+          <form class="cast-panel__campo" id="form-nota">
+            <label class="atom-label" for="nota">Nota en el fotograma <span id="nota-f">0</span></label>
+            <textarea class="atom-textarea" id="nota" rows="1" required maxlength="600"></textarea>
+            <button class="atom-btn atom-btn--primary atom-btn--filled atom-btn--size-sm" type="submit">Añadir nota</button>
+          </form>
+          <p class="cast-panel__texto" id="sin-notas">Para donde algo falle y di qué ves.</p>
+          <ol class="cast-lista" id="notas"></ol>
+        </section>
+        <section class="cast-panel__bloque" aria-labelledby="t-salida">
+          <div class="cast-panel__cabeza">
+            <h2 class="cast-grupo__titulo cast-grupo__titulo--panel" id="t-salida">Guardar</h2>
+            <p class="cast-panel__texto" id="salida-texto"></p>
+          </div>
+          <div class="cast-panel__botones">
+            <button class="atom-btn atom-btn--secondary atom-btn--size-sm" type="button" id="s-video">Vídeo</button>
+            <button class="atom-btn atom-btn--secondary atom-btn--size-sm" type="button" id="s-tira">Tira de 12</button>
+            <button class="atom-btn atom-btn--secondary atom-btn--size-sm" type="button" id="s-imagen">Imagen</button>
+            <button class="atom-btn atom-btn--secondary atom-btn--size-sm" type="button" id="s-informe" title="Todas las notas del personaje en un documento">Informe</button>
+          </div>
+          <button class="atom-btn atom-btn--tertiary atom-btn--size-sm" type="button" id="s-carpeta">Abrir la carpeta</button>
+        </section>
+      </aside>
+    </div>
+  </main>
+</div>
+<div class="mol-toast" data-dismiss-label="Cerrar aviso"><p class="mol-toast__live" role="status"></p></div>
+</body>
+</html>

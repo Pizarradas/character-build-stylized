@@ -1,0 +1,884 @@
+@charset "UTF-8";
+@layer syx.reset, syx.base, syx.tokens, syx.atoms, syx.molecules, syx.organisms, syx.app, syx.utilities;
+:root {
+  --cast-papel: var(--semantic-color-bg-primary);
+  --cast-mesa: var(--semantic-color-bg-secondary);
+  --cast-hueco: var(--semantic-color-bg-tertiary);
+  --cast-raya: var(--semantic-color-border-subtle);
+  --cast-borde: var(--semantic-color-border-default);
+  --cast-borde-control: var(--semantic-color-border-control);
+  --cast-trazo: var(--semantic-border-width-thin);
+  --cast-trazo-fuerte: var(--semantic-border-width-thick);
+  --cast-grafito: var(--semantic-color-text-primary);
+  --cast-texto: var(--semantic-color-text-secondary);
+  --cast-futuro: var(--semantic-color-primary-strong);
+  --cast-pasado: var(--semantic-color-secondary-strong);
+  --cast-activo: var(--semantic-color-text-primary);
+  --cast-activo-tinta: var(--semantic-color-bg-primary);
+  --cast-foto: 3.25rem;
+  --cast-foco: calc(var(--semantic-focus-ring-width) + var(--semantic-focus-ring-offset));
+  --cast-compas: var(--semantic-color-tone-secondary-subtle-bg);
+  --cast-compas-borde: var(--semantic-color-tone-secondary-subtle-border);
+  --cast-rotulo: var(--semantic-font-family-heading);
+  --cast-cifras: var(--semantic-font-family-primary);
+  --cast-letra: var(--semantic-font-size-body-small);
+  --cast-rotulo-grupo: var(--semantic-font-size-body-large);
+  --cast-letra-min: var(--semantic-font-size-caption);
+  --cast-contador: var(--semantic-font-size-h3);
+  --cast-hueco-1: var(--semantic-space-inline-xs);
+  --cast-hueco-2: var(--semantic-space-inline-sm);
+  --cast-radio: var(--semantic-border-radius-default);
+  --cast-redondo: var(--semantic-border-radius-full);
+  --cast-rapido: var(--semantic-duration-fast);
+  --cast-cabecera: var(--component-app-shell-header-height);
+  --cast-lateral-borde: var(--component-app-shell-sidebar-padding);
+  --cast-notas-ancho: var(--cast-p-notas, 20rem);
+  --cast-carta-alto: var(--cast-p-carta, auto);
+  --cast-tirador: 0.75rem;
+  --cast-escena-alto: 20rem;
+  --cast-fila: 1.125rem;
+  --cast-x: 0%;
+  --cast-w: 0%;
+  --cast-titulo-fila: 5.5rem;
+  --cast-control: 2.25rem;
+}
+@media (pointer: coarse) {
+  :root {
+    --cast-control: 2.75rem;
+    --cast-tirador: 1.5rem;
+  }
+}
+
+@media (min-width: 48em) {
+  :root[data-lateral-cerrado] {
+    --component-app-shell-sidebar-padding: 0rem;
+  }
+}
+
+@layer syx.app {
+  /* syx-reuse: checked org-app-shell, layout-grid — needs a fixed-height work table: tools, stage, notes, transport, sheet */
+  .cast-mesa {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    min-block-size: calc(100dvh - var(--cast-cabecera));
+  }
+  @media (min-width: 64em) {
+    .cast-mesa {
+      grid-template-columns: minmax(0, 1fr) var(--cast-notas-ancho);
+      grid-template-rows: auto minmax(12rem, 1fr) auto var(--cast-carta-alto);
+      block-size: calc(100dvh - var(--cast-cabecera));
+    }
+  }
+  /* syx-reuse: checked layout-cluster, mol-btn-group — needs a full-width ruled strip for tool groups */
+  .cast-barra {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cast-hueco-1) var(--cast-hueco-2);
+    align-items: center;
+    padding: var(--cast-hueco-1) var(--cast-hueco-2);
+    background-color: var(--cast-papel);
+    border-block-end: var(--cast-trazo) solid var(--cast-borde);
+  }
+  @media (min-width: 64em) {
+    .cast-barra {
+      grid-column: 1/-1;
+    }
+  }
+  .cast-barra--vista {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+  .cast-barra--vista > * {
+    flex-shrink: 0;
+  }
+  @media (min-width: 48em) {
+    .cast-barra--vista {
+      flex-wrap: wrap;
+      overflow-x: visible;
+    }
+  }
+  @media (min-width: 64em) {
+    .cast-barra--transporte {
+      grid-row: 3;
+    }
+  }
+  .cast-barra--transporte {
+    border-block-start: var(--cast-trazo) solid var(--cast-borde);
+  }
+  /* syx-reuse: checked org-app-shell, atom-separator — needs draggable panel edges with keyboard support */
+  .cast-tirador {
+    display: none;
+    z-index: 2;
+    touch-action: none;
+    border-radius: var(--cast-redondo);
+  }
+  .cast-tirador::before, .cast-tirador::after {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-end: 0;
+    inset-block-end: 0;
+    inset-inline-start: 0;
+    margin: auto;
+    content: "";
+    border-radius: var(--cast-redondo);
+    transition: background-color var(--cast-rapido);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cast-tirador::before, .cast-tirador::after {
+      transition: none;
+    }
+  }
+  .cast-tirador::after {
+    background-color: var(--cast-borde-control);
+  }
+  .cast-tirador:hover::before, .cast-tirador:active::before {
+    background-color: var(--cast-futuro);
+  }
+  .cast-tirador:hover::after, .cast-tirador:active::after {
+    background-color: var(--cast-futuro);
+  }
+  .cast-tirador:focus-visible {
+    outline: var(--semantic-focus-ring-width) var(--semantic-focus-ring-style) var(--semantic-focus-ring-color, CanvasText);
+    outline-offset: 0;
+  }
+  .cast-tirador--lateral, .cast-tirador--notas {
+    inline-size: var(--cast-tirador);
+    cursor: col-resize;
+  }
+  .cast-tirador--lateral::before, .cast-tirador--notas::before {
+    inline-size: var(--cast-trazo-fuerte);
+  }
+  .cast-tirador--lateral::after, .cast-tirador--notas::after {
+    inline-size: calc(2 * var(--cast-trazo-fuerte));
+    block-size: 2.5rem;
+  }
+  @media (min-width: 48em) {
+    .cast-tirador--lateral {
+      position: absolute;
+      inset-block-start: 0;
+      inset-block-end: 0;
+      inset-inline-start: 0;
+      display: block;
+      transform: translateX(-50%);
+    }
+  }
+  @media (min-width: 64em) {
+    .cast-tirador--notas {
+      position: relative;
+      display: block;
+      grid-row: 2;
+      grid-column: 2;
+      justify-self: start;
+      transform: translateX(-50%);
+    }
+  }
+  .cast-tirador--carta {
+    block-size: var(--cast-tirador);
+    cursor: row-resize;
+  }
+  .cast-tirador--carta::before {
+    block-size: var(--cast-trazo-fuerte);
+  }
+  .cast-tirador--carta::after {
+    inline-size: 2.5rem;
+    block-size: calc(2 * var(--cast-trazo-fuerte));
+  }
+  @media (min-width: 64em) {
+    .cast-tirador--carta {
+      position: relative;
+      display: block;
+      grid-row: 3;
+      grid-column: 1/-1;
+      align-self: start;
+      transform: translateY(-50%);
+    }
+  }
+  @media (forced-colors: active) {
+    .cast-tirador::after {
+      background-color: ButtonText;
+    }
+  }
+  @media (min-width: 48em) {
+    :root[data-lateral-cerrado] .cast-lateral {
+      display: none;
+    }
+    :root[data-lateral-cerrado] .cast-tirador--lateral {
+      transform: none;
+    }
+  }
+  @media (min-width: 64em) {
+    :root[data-notas-cerrado] .cast-panel {
+      display: none;
+    }
+    :root[data-notas-cerrado] .cast-tirador--notas {
+      transform: translateX(-100%);
+    }
+  }
+  @media (min-width: 64em) {
+    :root[data-carta-cerrado] .cast-carta {
+      display: none;
+    }
+  }
+  :root[data-arrastra] {
+    user-select: none;
+  }
+  /* syx-reuse: checked org-app-shell__link — needs its text to end in an ellipsis when the column is narrow */
+  .cast-recorte {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  /* syx-reuse: checked atom-radio, mol-tabs, mol-btn-group — needs a compact one-of-many strip with native radios */
+  .cast-opciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cast-hueco-1);
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .cast-opciones__titulo {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  .cast-opciones__pista {
+    display: flex;
+    overflow: hidden;
+    border: var(--cast-trazo) solid var(--cast-borde-control);
+    border-radius: var(--cast-radio);
+  }
+  .cast-opciones__pista:focus-within:has(:focus-visible) {
+    outline: var(--semantic-focus-ring-width) var(--semantic-focus-ring-style) var(--semantic-focus-ring-color, CanvasText);
+    outline-offset: var(--semantic-focus-ring-offset);
+  }
+  .cast-opciones__opcion {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--cast-control);
+    padding-inline: var(--cast-hueco-1);
+    font-size: var(--cast-letra);
+    color: var(--cast-texto);
+    cursor: pointer;
+    transition: background-color var(--cast-rapido);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cast-opciones__opcion {
+      transition: none;
+    }
+  }
+  .cast-opciones__opcion + .cast-opciones__opcion {
+    border-inline-start: var(--cast-trazo) solid var(--cast-borde);
+  }
+  .cast-opciones__opcion:hover {
+    background-color: var(--cast-mesa);
+  }
+  .cast-opciones__opcion:has(:checked) {
+    color: var(--cast-activo-tinta);
+    background-color: var(--cast-activo);
+  }
+  @media (forced-colors: active) {
+    .cast-opciones__opcion:has(:checked) {
+      outline: var(--cast-trazo-fuerte) solid Highlight;
+      outline-offset: calc(-1 * var(--cast-trazo-fuerte));
+    }
+  }
+  .cast-opciones__radio {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-end: 0;
+    inset-block-end: 0;
+    inset-inline-start: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    margin: 0;
+    cursor: pointer;
+    opacity: 0;
+  }
+  /* syx-reuse: checked mol-card — needs a canvas surface with registration holes, the animator's paper */
+  .cast-escena {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-block-size: var(--cast-escena-alto);
+    overflow: hidden;
+    background-color: var(--cast-mesa);
+  }
+  @media (min-width: 64em) {
+    .cast-escena {
+      grid-row: 2;
+      grid-column: 1;
+      min-block-size: 0;
+    }
+  }
+  .cast-escena__lienzo {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-end: 0;
+    inset-block-end: 0;
+    inset-inline-start: 0;
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    touch-action: none;
+    cursor: grab;
+  }
+  .cast-escena__lienzo:active {
+    cursor: grabbing;
+  }
+  .cast-escena__lienzo:focus-visible {
+    outline: var(--semantic-focus-ring-width) var(--semantic-focus-ring-style) var(--semantic-focus-ring-color, CanvasText);
+    outline-offset: calc(-1 * var(--cast-trazo-fuerte));
+  }
+  .cast-escena__troquel {
+    position: absolute;
+    inset-block-start: var(--cast-hueco-2);
+    inset-inline-start: 50%;
+    display: flex;
+    gap: calc(4 * var(--cast-hueco-2));
+    align-items: center;
+    transform: translateX(-50%);
+    pointer-events: none;
+  }
+  .cast-escena__agujero {
+    block-size: var(--cast-hueco-1);
+    inline-size: calc(2.5 * var(--cast-hueco-2));
+    background-color: var(--cast-papel);
+    border: var(--cast-trazo) solid var(--cast-borde);
+    border-radius: var(--cast-redondo);
+  }
+  .cast-escena__agujero--centro {
+    block-size: var(--cast-hueco-2);
+    inline-size: var(--cast-hueco-2);
+  }
+  .cast-escena__leyenda {
+    position: absolute;
+    inset-block-start: var(--cast-hueco-1);
+    inset-inline-start: var(--cast-hueco-2);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--cast-hueco-2);
+    margin: 0;
+    font-size: var(--cast-letra);
+    color: var(--cast-grafito);
+    pointer-events: none;
+  }
+  .cast-escena__muestra {
+    display: inline-block;
+    inline-size: var(--cast-hueco-2);
+    margin-inline-end: var(--cast-hueco-1);
+    vertical-align: middle;
+    border-block-end: var(--cast-trazo-fuerte) solid var(--cast-futuro);
+  }
+  .cast-escena__muestra--pasado {
+    border-color: var(--cast-pasado);
+  }
+  .cast-escena__espera {
+    position: relative;
+    margin: auto;
+    padding: var(--cast-hueco-2);
+    background-color: var(--cast-papel);
+    border: var(--cast-trazo) solid var(--cast-borde);
+    border-radius: var(--cast-radio);
+  }
+  /* syx-reuse: checked atom-title — needs a live frame counter with fixed-width digits */
+  .cast-contador {
+    display: flex;
+    gap: var(--cast-hueco-1);
+    align-items: center;
+    margin: 0;
+    font-size: var(--cast-letra);
+    font-variant-numeric: tabular-nums;
+    color: var(--cast-texto);
+  }
+  .cast-contador__resto {
+    display: grid;
+    min-inline-size: 8rem;
+    line-height: 1.3;
+  }
+  .cast-contador__cifra {
+    min-inline-size: 2ch;
+    font-family: var(--cast-cifras);
+    font-size: var(--cast-contador);
+    line-height: 1;
+    text-align: start;
+    color: var(--cast-grafito);
+  }
+  /* syx-reuse: checked mol-card, atom-list — needs a scrolling side column for review notes */
+  .cast-panel {
+    display: flex;
+    flex-direction: column;
+    min-block-size: 0;
+    overflow-y: auto;
+    background-color: var(--cast-papel);
+    border-block-start: var(--cast-trazo) solid var(--cast-borde);
+  }
+  @media (min-width: 64em) {
+    .cast-panel {
+      grid-row: 2;
+      grid-column: 2;
+      border-block-start: 0;
+      border-inline-start: var(--cast-trazo) solid var(--cast-borde);
+    }
+  }
+  .cast-panel__bloque {
+    display: grid;
+    gap: var(--cast-hueco-1);
+    align-content: start;
+    justify-items: start;
+    padding: var(--cast-hueco-2);
+  }
+  .cast-panel__bloque + .cast-panel__bloque {
+    border-block-start: var(--cast-trazo) solid var(--cast-borde);
+  }
+  @media (min-width: 64em) {
+    .cast-panel__bloque--notas {
+      flex: 1;
+      min-block-size: 10.5rem;
+      overflow-y: auto;
+    }
+  }
+  .cast-panel__cabeza {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cast-hueco-2);
+    align-items: baseline;
+  }
+  .cast-panel__botones {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(7.5rem, 100%), 1fr));
+    gap: var(--cast-hueco-1);
+    inline-size: 100%;
+  }
+  .cast-panel__campo {
+    display: grid;
+    gap: var(--cast-hueco-1);
+    justify-items: start;
+    inline-size: 100%;
+  }
+  .cast-panel__texto {
+    margin: 0;
+    font-size: var(--cast-letra);
+    color: var(--cast-texto);
+  }
+  /* syx-reuse: checked atom-list, org-app-shell__link — needs rows with a frame number, a title and a note that jump in time */
+  .cast-lista {
+    display: grid;
+    inline-size: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .cast-lista__fila {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    border-block-end: var(--cast-trazo) solid var(--cast-raya);
+  }
+  .cast-lista__salto {
+    display: grid;
+    grid-template-columns: 4ch minmax(0, 1fr);
+    gap: 0 var(--cast-hueco-1);
+    min-block-size: var(--cast-control);
+    align-content: center;
+    padding: var(--cast-hueco-1);
+    font: inherit;
+    font-size: var(--cast-letra);
+    text-align: start;
+    color: var(--cast-texto);
+    cursor: pointer;
+    background: none;
+    border: 0;
+  }
+  .cast-lista__salto:hover {
+    background-color: var(--cast-hueco);
+  }
+  .cast-lista__salto:focus-visible {
+    outline: var(--semantic-focus-ring-width) var(--semantic-focus-ring-style) var(--semantic-focus-ring-color, CanvasText);
+    outline-offset: calc(-1 * var(--cast-trazo-fuerte));
+  }
+  .cast-lista__salto[aria-current=true] {
+    box-shadow: inset var(--cast-trazo-fuerte) 0 0 var(--cast-futuro);
+  }
+  .cast-lista__cifra {
+    font-family: var(--cast-cifras);
+    color: var(--cast-grafito);
+  }
+  .cast-lista__nombre {
+    overflow-wrap: anywhere;
+    color: var(--cast-grafito);
+  }
+  .cast-lista__nota {
+    grid-column: 2;
+    line-height: 1.4;
+  }
+  .cast-lista--tira {
+    display: flex;
+    overflow-x: auto;
+  }
+  @media (min-width: 48em) {
+    .cast-lista--tira {
+      display: grid;
+      overflow-x: visible;
+    }
+  }
+  .cast-lista--tira > * {
+    flex-shrink: 0;
+    grid-template-columns: auto;
+    border-block-end: 0;
+  }
+  @media (min-width: 48em) {
+    .cast-lista--tira > * {
+      border-block-end: var(--cast-trazo) solid var(--cast-raya);
+    }
+  }
+  .cast-lista--tira .cast-lista__salto {
+    grid-template-columns: auto auto;
+  }
+  @media (min-width: 48em) {
+    .cast-lista--tira .cast-lista__salto {
+      grid-template-columns: 4ch minmax(0, 1fr);
+    }
+  }
+  .cast-lista--tira .cast-lista__nota {
+    display: none;
+  }
+  @media (min-width: 48em) {
+    .cast-lista--tira .cast-lista__nota {
+      display: block;
+    }
+  }
+  /* syx-reuse: checked atom-table, atom-progress — needs an exposure sheet: rows of keys over time with a scrubber */
+  .cast-carta {
+    position: relative;
+    padding: var(--cast-hueco-1) calc(1.5 * var(--cast-hueco-2)) var(--cast-hueco-2) var(--cast-hueco-2);
+    overflow: hidden;
+    font-size: var(--cast-letra-min);
+    color: var(--cast-texto);
+    background-color: var(--cast-papel);
+  }
+  @media (min-width: 64em) {
+    .cast-carta {
+      grid-row: 4;
+      grid-column: 1/-1;
+      overflow-y: auto;
+    }
+  }
+  .cast-carta__filas {
+    position: relative;
+    display: grid;
+    grid-template-rows: calc(1.6 * var(--cast-fila)) var(--cast-fila);
+    grid-auto-rows: minmax(var(--cast-fila), 1fr);
+    min-block-size: 100%;
+    grid-template-columns: var(--cast-titulo-fila) minmax(0, 1fr);
+  }
+  .cast-carta__titulo {
+    display: flex;
+    align-items: center;
+    min-block-size: var(--cast-fila);
+    white-space: nowrap;
+  }
+  .cast-carta__titulo--alta {
+    min-block-size: calc(1.6 * var(--cast-fila));
+  }
+  .cast-carta__pista {
+    position: relative;
+    background-image: linear-gradient(var(--cast-raya), var(--cast-raya));
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 100% var(--cast-trazo);
+  }
+  .cast-carta__pista--lisa {
+    background-image: none;
+  }
+  .cast-carta__compas {
+    position: absolute;
+    inset-block-start: 0;
+    inset-block-end: 0;
+    inset-inline-start: var(--cast-x);
+    inline-size: var(--cast-w);
+    padding: 0;
+    overflow: hidden;
+    font: inherit;
+    font-size: var(--cast-letra);
+    text-align: start;
+    white-space: nowrap;
+    color: var(--cast-grafito);
+    cursor: pointer;
+    background-color: var(--cast-compas);
+    border: var(--cast-trazo) solid var(--cast-compas-borde);
+    border-radius: var(--cast-radio);
+    container-type: inline-size;
+  }
+  .cast-carta__compas:hover {
+    border-color: var(--cast-pasado);
+  }
+  .cast-carta__compas[aria-current=true] {
+    font-weight: 500;
+    border-color: var(--cast-grafito);
+  }
+  .cast-carta__compas:focus-visible {
+    outline: var(--semantic-focus-ring-width) var(--semantic-focus-ring-style) var(--semantic-focus-ring-color, CanvasText);
+    outline-offset: calc(-1 * var(--cast-trazo-fuerte));
+  }
+  .cast-carta__rotulo {
+    display: block;
+    padding-inline: var(--cast-hueco-1);
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  @container (max-width: 2.5rem) {
+    .cast-carta__rotulo {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+  }
+  .cast-carta__numero {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: var(--cast-x);
+    font-family: var(--cast-cifras);
+    transform: translateX(-50%);
+  }
+  .cast-carta__clave {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: var(--cast-x);
+    inline-size: var(--cast-hueco-1);
+    block-size: var(--cast-hueco-1);
+    background-color: var(--cast-grafito);
+    border-radius: var(--cast-redondo);
+    transform: translate(-50%, -50%);
+  }
+  .cast-carta__clave--nota {
+    background-color: var(--cast-futuro);
+    border-radius: 0;
+  }
+  @media (forced-colors: active) {
+    .cast-carta__clave {
+      background-color: CanvasText;
+    }
+  }
+  .cast-carta__tiempo {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-end: 0;
+    inset-block-end: 0;
+    inset-inline-start: var(--cast-titulo-fila);
+    pointer-events: none;
+  }
+  .cast-carta__fuera {
+    position: absolute;
+    inset-block-start: 0;
+    inset-block-end: 0;
+    inset-inline-start: var(--cast-x);
+    inline-size: var(--cast-w);
+    background-color: var(--cast-hueco);
+    opacity: 0.7;
+  }
+  .cast-carta__cabezal {
+    position: absolute;
+    inset-block-start: 0;
+    inset-block-end: 0;
+    inset-inline-start: var(--cast-x);
+    border-inline-start: var(--cast-trazo-fuerte) solid var(--cast-futuro);
+    transform: translateX(-50%);
+  }
+  .cast-carta__mando {
+    position: absolute;
+    inset-inline-end: 0;
+    inset-block-end: 0;
+    inset-block-start: calc(1.6 * var(--cast-fila));
+    inset-inline-start: 0;
+    inline-size: 100%;
+    margin: 0;
+    pointer-events: auto;
+    cursor: ew-resize;
+    opacity: 0;
+  }
+  .cast-carta__tiempo:has(:focus-visible) {
+    outline: var(--semantic-focus-ring-width) var(--semantic-focus-ring-style) var(--semantic-focus-ring-color, CanvasText);
+    outline-offset: var(--semantic-focus-ring-offset);
+  }
+  /* syx-reuse: checked org-app-shell__brand — needs the hand-lettered wordmark in the heading face */
+  .cast-marca {
+    margin: 0;
+    font-family: var(--cast-rotulo);
+    font-size: var(--cast-contador);
+    font-weight: 400;
+    line-height: 1;
+    color: var(--cast-grafito);
+  }
+  /* syx-reuse: checked atom-title — needs the one-line description beside the wordmark */
+  .cast-lema {
+    display: none;
+    margin: 0;
+    font-size: var(--cast-letra);
+    color: var(--cast-texto);
+  }
+  @media (min-width: 48em) {
+    .cast-lema {
+      display: block;
+    }
+  }
+  /* syx-reuse: checked org-app-shell__nav, mol-card — needs a contact sheet of faces that fits in the side column */
+  .cast-reparto {
+    display: flex;
+    gap: var(--cast-hueco-1);
+    margin: 0;
+    padding: var(--cast-foco);
+    overflow-x: auto;
+    list-style: none;
+  }
+  @media (min-width: 48em) {
+    .cast-reparto {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(2.75rem, 1fr));
+      overflow-x: visible;
+    }
+  }
+  .cast-reparto__enlace {
+    display: grid;
+    gap: calc(var(--cast-hueco-1) / 2);
+    justify-items: center;
+    min-inline-size: var(--cast-foto);
+  }
+  @media (min-width: 48em) {
+    .cast-reparto__enlace {
+      min-inline-size: 0;
+    }
+  }
+  .cast-reparto__enlace {
+    font-size: var(--cast-letra-min);
+    color: var(--cast-texto);
+    text-decoration: none;
+    border-radius: var(--cast-radio);
+  }
+  .cast-reparto__enlace:hover {
+    color: var(--cast-grafito);
+  }
+  .cast-reparto__enlace:focus-visible {
+    outline: var(--semantic-focus-ring-width) var(--semantic-focus-ring-style) var(--semantic-focus-ring-color, CanvasText);
+    outline-offset: var(--semantic-focus-ring-offset);
+  }
+  .cast-reparto__enlace[aria-current=page] {
+    font-weight: 500;
+    color: var(--cast-grafito);
+  }
+  .cast-reparto__foto {
+    display: grid;
+    place-items: center;
+    inline-size: 100%;
+    aspect-ratio: 1;
+    overflow: hidden;
+    font-family: var(--cast-rotulo);
+    font-size: var(--cast-contador);
+    background-color: var(--cast-papel);
+    border: var(--cast-trazo) solid var(--cast-borde);
+    border-radius: var(--cast-radio);
+  }
+  .cast-reparto__enlace:hover .cast-reparto__foto {
+    border-color: var(--cast-borde-control);
+  }
+  .cast-reparto__enlace[aria-current=page] .cast-reparto__foto {
+    border-color: var(--cast-futuro);
+    box-shadow: inset 0 calc(-1 * var(--cast-trazo-fuerte)) 0 var(--cast-futuro);
+  }
+  .cast-reparto__imagen {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    transition: transform var(--cast-rapido);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cast-reparto__imagen {
+      transition: none;
+    }
+  }
+  .cast-reparto__enlace:hover .cast-reparto__imagen {
+    transform: scale(1.05);
+  }
+  /* syx-reuse: checked mol-disclosure — needs hiding where there is no keyboard */
+  .cast-atajos {
+    display: none;
+  }
+  @media (min-width: 48em) and (pointer: fine) {
+    .cast-atajos {
+      display: block;
+    }
+  }
+  /* syx-reuse: checked atom-btn--circle — needs the play button to give under the finger */
+  .cast-play {
+    transition: transform var(--cast-rapido);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cast-play {
+      transition: none;
+    }
+  }
+  .cast-play:active {
+    transform: scale(0.94);
+  }
+  /* syx-reuse: checked org-app-shell__sidebar — needs the column to reach the floor when its content is short */
+  @media (min-width: 48em) {
+    .cast-lateral {
+      min-block-size: calc(100dvh - var(--cast-cabecera) - 2 * var(--cast-lateral-borde));
+    }
+  }
+  /* syx-reuse: checked layout-stack — needs sidebar groups separated by a rule */
+  .cast-grupo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--cast-hueco-1);
+    margin-block-end: var(--cast-hueco-1);
+  }
+  @media (min-width: 48em) {
+    .cast-grupo {
+      margin-block-end: var(--cast-hueco-2);
+      --semantic-space-inline-xs: 0rem;
+    }
+  }
+  .cast-grupo__titulo {
+    margin: 0;
+    padding-inline: var(--cast-hueco-1);
+    font-family: var(--cast-rotulo);
+    font-size: var(--cast-rotulo-grupo);
+    font-weight: 400;
+    color: var(--cast-grafito);
+  }
+  .cast-grupo__titulo--panel {
+    padding-inline: 0;
+  }
+  .cast-grupo__titulo--oculto {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  /* syx-reuse: checked atom-icon — needs play and pause glyphs, which SYX icons do not include */
+  .cast-glifo {
+    inline-size: 1em;
+    block-size: 1em;
+    fill: currentColor;
+  }
+}
