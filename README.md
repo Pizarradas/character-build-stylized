@@ -71,4 +71,4 @@ docs/                    documentación general
 
 ## Licencias
 
-El proyecto todavía no declara licencia propia. El material de terceros está en [docs/terceros.md](docs/terceros.md).
+El proyecto se publica con licencia [MIT](LICENSE). El material de terceros conserva la suya: está en [docs/terceros.md](docs/terceros.md).
