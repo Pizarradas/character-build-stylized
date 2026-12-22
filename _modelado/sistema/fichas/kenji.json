@@ -1,0 +1,18 @@
+{
+  "desc": "Hombre, 72, origen japonés",
+  "voz": "grave",
+  "piel": [222, 184, 150],
+  "labio": [190, 134, 116],
+  "iris": [52, 34, 24],
+  "pelo": [225, 225, 222],
+  "pestanas": [96, 88, 82],
+  "peinado": "tupe",
+  "peinado_op": {"k": 0.26, "e": 38, "g": 0.09, "atras": 0.62},
+  "cuello": 0.82,
+  "orejas": 1.0,
+  "ceja": 1.15,
+  "arrugas": 2,
+  "pos": [-0.0, 8.5, 0],
+  "craneo": {"c_redondo": 0.4, "c_alto": -0.15},
+  "E": {"pm_fina": 1, "p_picos": -1, "p_alto_inf": -1, "r_mejillas": -0.5, "r_papada": 0.8, "o_parpado": 0.6, "o_bolsa": 0.7, "r_labios_gruesos": -0.85, "r_boca_ancha": 0.6, "l_arista": -0.4, "r_nariz_ancha": 0.15, "n_punta_bola": 0.3, "n_aletas": 0.3, "r_barbilla": 0.25, "up": 20, "low": -30, "comisura": 0.35, "int": 0.2, "ext": -0.5}
+}

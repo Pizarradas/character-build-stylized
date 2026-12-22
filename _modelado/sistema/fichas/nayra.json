@@ -1,0 +1,18 @@
+{
+  "desc": "Mujer, 66, origen boliviano",
+  "piel": [178, 112, 78],
+  "labio": [156, 88, 78],
+  "iris": [54, 34, 22],
+  "pelo": [152, 146, 146],
+  "pestanas": [62, 54, 52],
+  "ceja_color": [92, 82, 78],
+  "peinado": "mono",
+  "cuello": 0.82,
+  "orejas": 0.9,
+  "ceja": 0.85,
+  "arrugas": 2,
+  "gafas": [150, 40, 50],
+  "pos": [-5.0, 11.5, 0],
+  "craneo": {"c_redondo": 0.45, "c_alto": -0.2},
+  "E": {"p_alto_sup": -0.2, "p_alto_inf": -0.6, "o_parpado": 0.3, "o_bolsa": 0.5, "r_pomulos": 0.7, "r_papada": 0.6, "r_labios_gruesos": -0.65, "r_boca_ancha": 0.4, "l_arco": 0.3, "r_nariz_larga": 0.2, "r_nariz_aguilena": 0.45, "n_aletas": 0.3, "r_cara_corta": 0.3, "up": 28, "low": -26, "comisura": 0.6, "mejilla": 0.4, "int": 0.4, "ext": -0.1, "arco": 0.3}
+}

@@ -1,0 +1,15 @@
+{
+  "desc": "Mujer, 24, origen indio",
+  "piel": [190, 138, 98],
+  "labio": [160, 82, 78],
+  "iris": [58, 36, 22],
+  "pelo": [24, 18, 22],
+  "peinado": "larga",
+  "vuelo": {},
+  "cuello": 0.74,
+  "orejas": 0.7,
+  "ceja": 1.1,
+  "pos": [-5.0, 5.5, 0],
+  "craneo": {"c_redondo": 0.5, "c_nuca": 0.4},
+  "E": {"pm_gato": 1.1, "p_rabillo": 0.3, "p_alto_inf": -0.35, "r_barbilla": 0.25, "r_mandibula_ancha": -0.2, "r_labios_gruesos": -0.1, "l_arco": 0.6, "r_nariz_larga": 0.25, "n_punta_fina": 0.4, "n_puente_alto": 0.3, "r_ojos_grandes": 0.5, "ojo": 1.1, "r_mejillas": 0.15, "up": 36, "comisura": 0.4, "int": 0.3, "ext": 0.1, "arco": 0.6}
+}

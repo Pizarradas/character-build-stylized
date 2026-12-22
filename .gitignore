@@ -1,0 +1,26 @@
+# Blender
+*.blend1
+*.blend2
+*.blend@
+
+# Solo en local: copias de seguridad, laminas de trabajo y versiones antiguas
+/_modelado/copias/
+/_modelado/laminas/
+/_modelado/_archivo/
+
+# Exportacion: se regenera con herramientas/exporta.cmd
+/cast/modelos/*
+!/cast/modelos/indice.json
+!/cast/modelos/*.webp
+
+# Notas, videos e imagenes de revision
+/cast/salida/
+
+# Python, Node y sistema
+__pycache__/
+*.pyc
+node_modules/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp

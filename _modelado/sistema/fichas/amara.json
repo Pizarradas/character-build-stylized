@@ -1,0 +1,14 @@
+{
+  "desc": "Mujer, 33, origen nigeriano",
+  "piel": [104, 66, 46],
+  "labio": [128, 62, 56],
+  "iris": [62, 38, 24],
+  "pelo": [30, 22, 20],
+  "peinado": "afro",
+  "cuello": 0.78,
+  "orejas": 0.72,
+  "ceja": 0.85,
+  "pos": [-0.0, 5.5, 0],
+  "craneo": {"c_redondo": 0.35, "c_nuca": 0.4},
+  "E": {"pm_picos": 1, "p_picos": 0.35, "p_alto_inf": -0.35, "r_pomulos": 0.8, "r_labios_gruesos": 0.15, "l_corazon": 0.4, "r_nariz_ancha": 0.35, "r_nariz_corta": 0.25, "n_punta_bola": 0.4, "n_aletas": 0.5, "r_mandibula_ancha": -0.15, "r_barbilla": 0.1, "r_ojos_grandes": 0.35, "ojo": 1.06, "up": 34, "comisura": 0.35, "int": 0.3, "arco": 0.5}
+}

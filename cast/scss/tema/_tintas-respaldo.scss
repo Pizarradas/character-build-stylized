@@ -1,0 +1,116 @@
+// ════════════════════════════════════════════════════════════════
+// GENERADO por scripts/build-tintas-respaldo.js — no editar a mano.
+// Regenerar: npm run build:css · comprobar: npm run check:tintas-respaldo
+// ════════════════════════════════════════════════════════════════
+// Tema syx-cast: lo que pinta un navegador con color relativo, escrito como
+// literal para los que no lo tienen. Ver la cabecera del script.
+
+@mixin tintas-respaldo {
+  @supports not (color: oklch(from red l c h)) {
+    // sin elegir, SO claro
+    :root {
+      --semantic-color-primary-text: oklch(0.45 0.19 27);
+      --semantic-color-secondary-text: oklch(0.45 0.11 228);
+      --semantic-color-tertiary-text: oklch(0.45 0.02 245);
+      --semantic-color-quaternary-text: oklch(0.45 0.14 149.363);
+      --semantic-color-quinary-text: oklch(0.45 0.163 86.856);
+      --semantic-color-state-success-text: oklch(0.45 0.181 143.399);
+      --semantic-color-state-error-text: oklch(0.45 0.143 25.074);
+      --semantic-color-state-warning-text: oklch(0.45 0.171 106.05);
+      --semantic-color-state-info-text: oklch(0.45 0.275 270.486);
+      --semantic-color-code-tag: oklch(0.82 0.19 27);
+      --semantic-color-code-attr: oklch(0.82 0.11 228);
+      --semantic-color-code-val: oklch(0.82 0.02 245);
+      --semantic-color-code-fn: oklch(0.82 0.14 149.363);
+      --semantic-color-code-inline-fg: oklch(0.45 0.205 22.32);
+    }
+
+    // sin elegir, SO oscuro
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --semantic-color-primary-text: oklch(0.8 0.15 27);
+        --semantic-color-secondary-text: oklch(0.8 0.11 228);
+        --semantic-color-tertiary-text: oklch(0.8 0.02 245);
+        --semantic-color-quaternary-text: oklch(0.8 0.14 149.363);
+        --semantic-color-quinary-text: oklch(0.8 0.163 86.856);
+        --semantic-color-state-success-text: oklch(0.8 0.181 143.399);
+        --semantic-color-state-error-text: oklch(0.8 0.143 25.074);
+        --semantic-color-state-warning-text: oklch(0.8 0.171 106.05);
+        --semantic-color-state-info-text: oklch(0.8 0.275 270.486);
+        --semantic-color-code-tag: oklch(0.82 0.15 27);
+        --semantic-color-code-attr: oklch(0.82 0.11 228);
+        --semantic-color-code-val: oklch(0.82 0.02 245);
+        --semantic-color-code-fn: oklch(0.82 0.14 149.363);
+        --semantic-color-code-inline-fg: oklch(0.8 0.205 22.32);
+      }
+    }
+
+    // claro elegido
+    :root[data-theme="light"] {
+      --semantic-color-primary-text: oklch(0.45 0.19 27);
+      --semantic-color-secondary-text: oklch(0.45 0.11 228);
+      --semantic-color-tertiary-text: oklch(0.45 0.02 245);
+      --semantic-color-quaternary-text: oklch(0.45 0.14 149.363);
+      --semantic-color-quinary-text: oklch(0.45 0.163 86.856);
+      --semantic-color-state-success-text: oklch(0.45 0.181 143.399);
+      --semantic-color-state-error-text: oklch(0.45 0.143 25.074);
+      --semantic-color-state-warning-text: oklch(0.45 0.171 106.05);
+      --semantic-color-state-info-text: oklch(0.45 0.275 270.486);
+      --semantic-color-code-tag: oklch(0.82 0.19 27);
+      --semantic-color-code-attr: oklch(0.82 0.11 228);
+      --semantic-color-code-val: oklch(0.82 0.02 245);
+      --semantic-color-code-fn: oklch(0.82 0.14 149.363);
+      --semantic-color-code-inline-fg: oklch(0.45 0.205 22.32);
+    }
+
+    // oscuro elegido
+    :root[data-theme="dark"] {
+      --semantic-color-primary-text: oklch(0.8 0.15 27);
+      --semantic-color-secondary-text: oklch(0.8 0.11 228);
+      --semantic-color-tertiary-text: oklch(0.8 0.02 245);
+      --semantic-color-quaternary-text: oklch(0.8 0.14 149.363);
+      --semantic-color-quinary-text: oklch(0.8 0.163 86.856);
+      --semantic-color-state-success-text: oklch(0.8 0.181 143.399);
+      --semantic-color-state-error-text: oklch(0.8 0.143 25.074);
+      --semantic-color-state-warning-text: oklch(0.8 0.171 106.05);
+      --semantic-color-state-info-text: oklch(0.8 0.275 270.486);
+      --semantic-color-code-tag: oklch(0.82 0.15 27);
+      --semantic-color-code-attr: oklch(0.82 0.11 228);
+      --semantic-color-code-val: oklch(0.82 0.02 245);
+      --semantic-color-code-fn: oklch(0.82 0.14 149.363);
+      --semantic-color-code-inline-fg: oklch(0.8 0.205 22.32);
+    }
+  }
+
+  @supports not (color: oklch(from red clamp(0, l, 1) c h)) {
+    // sin elegir, SO claro
+    :root {
+      --semantic-color-primary-strong: oklch(0.55 0.19 27);
+      --semantic-color-state-success-strong: oklch(0.57 0.181 143.399);
+      --semantic-color-secondary-strong: oklch(0.57 0.11 228);
+    }
+
+    // sin elegir, SO oscuro
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --semantic-color-primary-strong: oklch(0.74 0.15 27);
+        --semantic-color-state-success-strong: oklch(0.68 0.181 143.399);
+        --semantic-color-secondary-strong: oklch(0.74 0.11 228);
+      }
+    }
+
+    // claro elegido
+    :root[data-theme="light"] {
+      --semantic-color-primary-strong: oklch(0.55 0.19 27);
+      --semantic-color-state-success-strong: oklch(0.57 0.181 143.399);
+      --semantic-color-secondary-strong: oklch(0.57 0.11 228);
+    }
+
+    // oscuro elegido
+    :root[data-theme="dark"] {
+      --semantic-color-primary-strong: oklch(0.74 0.15 27);
+      --semantic-color-state-success-strong: oklch(0.68 0.181 143.399);
+      --semantic-color-secondary-strong: oklch(0.74 0.11 228);
+    }
+  }
+}

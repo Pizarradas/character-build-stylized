@@ -1,0 +1,22 @@
+{
+  "desc": "Hombre, 42, origen sueco",
+  "voz": "grave",
+  "piel": [238, 196, 176],
+  "labio": [206, 134, 122],
+  "iris": [92, 134, 158],
+  "pelo": [176, 92, 42],
+  "pestanas": [96, 52, 30],
+  "peinado": "tupe",
+  "peinado_op": {"k": 0.95},
+  "cuello": 1.15,
+  "orejas": 0.9,
+  "ceja": 1.3,
+  "barba": 2,
+  "bigote": 1.1,
+  "barba_grosor": 0.13,
+  "escala": 1.05,
+  "arrugas": 1,
+  "pos": [-0.0, 14.5, 0],
+  "craneo": {"c_ancho": 0.5},
+  "E": {"pm_fina": 1, "p_picos": -1, "p_alto_inf": -1, "r_labios_gruesos": -0.6, "r_boca_ancha": 0.4, "r_mandibula_ancha": 0.55, "r_arco_cejas": 1, "o_parpado": 0.5, "r_nariz_ancha": 0.3, "r_nariz_larga": 0.3, "n_puente_alto": 0.6, "n_puente_ancho": 0.4, "n_fosas": 0.3, "r_barbilla": 0.2, "r_ojos_grandes": -0.35, "ojo": 0.94, "up": 26, "comisura": 0.2, "int": -0.1}
+}

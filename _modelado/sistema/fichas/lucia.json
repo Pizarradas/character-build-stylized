@@ -1,0 +1,18 @@
+{
+  "desc": "Niña, 8, origen mexicano",
+  "piel": [210, 154, 114],
+  "labio": [188, 104, 92],
+  "iris": [84, 50, 28],
+  "pelo": [52, 32, 24],
+  "peinado": "coletas",
+  "cuello": 0.66,
+  "orejas": 0.72,
+  "ceja": 0.8,
+  "escala": 0.88,
+  "pos": [-0.0, 11.5, 0],
+  "craneo": {"c_redondo": 0.6, "c_frente": 0.5, "c_nuca": 0.3},
+  "cuenca": {"o_relleno": -0.2, "o_ojo": 0.15},
+  "parpado_tono": 0.96,
+  "vuelo": {"solo": ["hair-pigtail"], "rigidez": 0.8},
+  "E": {"pm_muneca": 0.6, "p_alto_sup": -0.3, "p_alto_inf": -1, "r_cara_corta": 1, "r_mejillas": 0.9, "r_ojos_grandes": 1.0, "ojo": 1.2, "r_nariz_corta": 1, "n_respingona": 0.5, "n_punta_bola": 0.4, "r_labios_gruesos": -0.45, "l_corazon": 0.5, "up": 42, "low": -38, "comisura": 0.6, "int": 0.5, "ext": 0.3, "arco": 0.4, "o_bolsa": -0.5}
+}

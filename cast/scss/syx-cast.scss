@@ -1,0 +1,21 @@
+// SYX con el tema «cast»: el paquete de aplicaciones + iconos Lucide y grupo de botones.
+// Se compila con el sass de SYX y la ruta de carga C:\GIT\SYX\scss (herramientas/compilar.cmd).
+@use 'abstracts/index' as *;
+@use 'base/index' as *;
+@use 'layout/grids/grid' as *;
+@use 'atoms/index' as *;
+@use 'molecules/index' as *;
+@use 'organisms/index' as *;
+@use 'utilities/index' as *;
+@use 'themes/_base/universal' as *;
+@use 'themes/_shared/core' as *;
+@use 'themes/_shared/bundle-app' as *;
+@use 'tema/theme' as *;
+
+@include universal-values();
+@include theme-cast();
+@include theme-cast-fonts();
+@include syx-core(cast);
+@include syx-bundle-app(cast);
+@include atom-icon-lucide(cast);
+@include mol-btn-group(cast);

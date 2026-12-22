@@ -1,0 +1,118 @@
+// TEMA DE «CAST» (prefijo interno: cast) — la mesa de luz del animador
+// Papel de luz fria, grafito, lapiz carmin (lo que viene, la accion) y azul no fotografiable (lo que ya paso).
+// Nace de scss/themes/_template de SYX; el repositorio de SYX no se toca. Compilar: herramientas/compilar.cmd
+
+@use 'abstracts/index' as *;
+@use 'tintas-respaldo' as *;
+
+@mixin sala() {
+  @include dark-mode-tokens();
+  --semantic-color-primary: var(--primitive-color-brand-300);
+  --semantic-color-on-primary: var(--semantic-color-ink-dark);
+  --semantic-color-on-state-hover-primary: var(--semantic-color-ink-dark);
+  --semantic-color-bg-primary: oklch(0.21 0.012 245);
+  --semantic-color-bg-secondary: oklch(0.25 0.014 245);
+  --semantic-color-bg-tertiary: oklch(0.31 0.016 245);
+  --semantic-color-border-default: oklch(0.42 0.018 245);
+  --semantic-color-border-subtle: oklch(0.33 0.016 245);
+}
+
+@mixin theme-cast {
+  :root {
+    // 1 · MARCA
+    --primitive-color-brand-300: oklch(0.74 0.15 27); // carmin aclarado, para la sala oscura
+    --primitive-color-brand-500: oklch(0.55 0.19 27); // lapiz carmin
+    --primitive-color-brand-600: oklch(0.47 0.17 27);
+    --primitive-color-azul-400: oklch(0.74 0.11 228); // azul no fotografiable
+    --primitive-color-azul-500: oklch(0.66 0.12 230);
+    --primitive-color-grafito-500: oklch(0.45 0.02 245);
+    --primitive-space-base: 0.5rem;
+
+    // 2 · ROLES
+    --semantic-color-primary: var(--primitive-color-brand-500);
+    --semantic-color-secondary: var(--primitive-color-azul-400);
+    --semantic-color-tertiary: var(--primitive-color-grafito-500);
+    --semantic-color-state-hover-primary: var(--primitive-color-brand-600);
+    --semantic-color-state-hover-secondary: var(--primitive-color-azul-500);
+    --semantic-color-on-primary: var(--semantic-color-ink-light);
+    --semantic-color-on-secondary: var(--semantic-color-ink-dark);
+    --semantic-color-on-tertiary: var(--semantic-color-ink-light);
+    --semantic-color-on-quaternary: var(--semantic-color-ink-dark);
+    --semantic-color-on-quinary: var(--semantic-color-ink-dark);
+    --semantic-color-on-state-hover-primary: var(--semantic-color-ink-light);
+    --semantic-color-on-state-hover-secondary: var(--semantic-color-ink-dark);
+    --semantic-color-on-state-hover-tertiary: var(--semantic-color-ink-light);
+    --semantic-color-on-state-hover-quaternary: var(--semantic-color-ink-dark);
+
+    // Superficies: papel sobre mesa de luz
+    --semantic-color-bg-primary: oklch(0.985 0.004 230);
+    --semantic-color-bg-secondary: oklch(0.955 0.008 230);
+    --semantic-color-bg-tertiary: oklch(0.92 0.012 230);
+    --semantic-color-border-default: oklch(0.83 0.018 230);
+    --semantic-color-border-subtle: oklch(0.89 0.014 230);
+
+    // 3 · TEXTO: grafito
+    --semantic-color-text-primary: oklch(0.26 0.015 245);
+    --semantic-color-text-secondary: oklch(0.43 0.02 245);
+    --semantic-color-text-tertiary: oklch(0.49 0.02 245);
+
+    // 4 · FORMA: papel troquelado, esquinas cortas
+    --semantic-border-radius-sm: 0.125rem;
+    --semantic-border-radius-default: 0.1875rem;
+    --semantic-border-radius-lg: 0.25rem;
+    --theme-radius: var(--semantic-border-radius-default);
+    --layout-max-width: none;
+
+    // Herramienta densa: controles y marco mas bajos que en una web
+    --semantic-font-size-body: 0.9375rem;
+    --semantic-font-size-body-small: 0.875rem;
+    --component-button-height-sm: 2.25rem;
+    --component-form-textarea-min-height: 3.5rem;
+    --component-app-shell-link-min-height: 2.5rem;
+    --component-button-font-family: var(--semantic-font-family-primary);
+    --component-button-font-weight: var(--semantic-font-weight-medium);
+    --component-app-shell-sidebar-width: var(--cast-p-lateral, 16rem); // lo cambia js/paneles.js
+    --component-app-shell-main-padding: 0;
+    --component-btn-group-gap: var(--semantic-space-inline-xs);
+    --component-switch-width: 2.5rem;
+    --component-switch-height: 1.5rem;
+    --component-switch-slider-size: 1rem;
+    --component-switch-bg-on: var(--semantic-color-text-primary);
+
+    @media (pointer: coarse) { // con el dedo, 44 px
+      --component-button-height-sm: 2.75rem;
+      --component-app-shell-link-min-height: 2.75rem;
+    }
+
+    // 5 · TIPOGRAFIA: rotulo de carta de rodaje + texto neutro
+    --semantic-font-family-primary: "Inter", "Inter Fallback", Arial, sans-serif;
+    --semantic-font-family-primary-bold: var(--semantic-font-family-primary);
+    --semantic-font-family-heading: "Bebas Neue", "Bebas Neue Fallback", Arial, sans-serif;
+    --semantic-font-weight-primary-bold: 500;
+    --semantic-font-weight-heading: 400;
+
+    // 6 · ICONOS
+    --icon-arrow-default: var(--lc-icon-chevron-right);
+    --icon-arrow-double: var(--lc-icon-chevrons-right);
+    --icon-content-bars: var(--lc-icon-menu);
+    --icon-rrss-email: var(--lc-icon-mail);
+    --icon-user-interface-cancel: var(--lc-icon-x);
+    --icon-user-interface-exclamation-mark: var(--lc-icon-warning);
+    --icon-user-interface-home: var(--lc-icon-home);
+    --icon-user-interface-tick: var(--lc-icon-check);
+  }
+
+  // 7 · MODO OSCURO: la sala de proyeccion. Las dos entradas llevan lo mismo.
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { @include sala(); }
+  }
+  :root[data-theme="dark"] { @include sala(); }
+  :root[data-theme="light"] { color-scheme: light; }
+
+  @include tintas-respaldo;
+}
+
+@mixin theme-cast-fonts {
+  @include syx-font("Inter", 400 500);
+  @include syx-font("Bebas Neue", 400);
+}

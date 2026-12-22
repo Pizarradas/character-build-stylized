@@ -1,0 +1,16 @@
+{
+  "desc": "Hombre, 21, origen mixto jamaicano y británico",
+  "voz": "grave",
+  "piel": [146, 98, 70],
+  "labio": [146, 84, 76],
+  "iris": [104, 92, 50],
+  "pelo": [44, 30, 24],
+  "peinado": "locs",
+  "vuelo": {},
+  "cuello": 0.92,
+  "orejas": 0.85,
+  "ceja": 1.1,
+  "pos": [-5.0, 14.5, 0],
+  "craneo": {"c_alto": 0.15, "c_nuca": 0.4, "c_redondo": 0.4},
+  "E": {"pm_fina": 1, "p_picos": -1, "p_alto_sup": -0.1, "p_alto_inf": -1, "r_barbilla": 0.55, "r_pomulos": 0.5, "r_mandibula_ancha": 0.12, "r_labios_gruesos": -0.15, "r_boca_ancha": 0.3, "r_nariz_ancha": 0.15, "n_aletas": 0.35, "n_punta_bola": 0.25, "r_nariz_larga": 0.15, "r_arco_cejas": 0.4, "up": 28, "comisura.L": 0.5, "comisura.R": 0.15, "int.L": 0.5, "ext.L": 0.5, "arco.L": 0.4}
+}

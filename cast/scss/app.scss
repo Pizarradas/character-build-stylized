@@ -1,0 +1,835 @@
+@use 'abstracts/mixins/mixins' as *;
+@layer syx.reset, syx.base, syx.tokens, syx.atoms, syx.molecules, syx.organisms, syx.app, syx.utilities;
+
+// Tokens de la aplicacion: lo unico que leen las reglas de abajo
+:root {
+  --cast-papel: var(--semantic-color-bg-primary);
+  --cast-mesa: var(--semantic-color-bg-secondary);
+  --cast-hueco: var(--semantic-color-bg-tertiary);
+  --cast-raya: var(--semantic-color-border-subtle);
+  --cast-borde: var(--semantic-color-border-default);
+  --cast-borde-control: var(--semantic-color-border-control);
+  --cast-trazo: var(--semantic-border-width-thin);
+  --cast-trazo-fuerte: var(--semantic-border-width-thick);
+  --cast-grafito: var(--semantic-color-text-primary);
+  --cast-texto: var(--semantic-color-text-secondary);
+  --cast-futuro: var(--semantic-color-primary-strong);
+  --cast-pasado: var(--semantic-color-secondary-strong);
+  --cast-activo: var(--semantic-color-text-primary); // lo elegido va en grafito: el carmin queda para el cabezal y la accion
+  --cast-activo-tinta: var(--semantic-color-bg-primary);
+  --cast-foto: 3.25rem;
+  --cast-foco: calc(var(--semantic-focus-ring-width) + var(--semantic-focus-ring-offset));
+  --cast-compas: var(--semantic-color-tone-secondary-subtle-bg);
+  --cast-compas-borde: var(--semantic-color-tone-secondary-subtle-border);
+  --cast-rotulo: var(--semantic-font-family-heading);
+  --cast-cifras: var(--semantic-font-family-primary); // con tabular-nums; DM Mono dibuja el cero tachado y parece un icono
+  --cast-letra: var(--semantic-font-size-body-small);
+  --cast-rotulo-grupo: var(--semantic-font-size-body-large);
+  --cast-letra-min: var(--semantic-font-size-caption);
+  --cast-contador: var(--semantic-font-size-h3);
+  --cast-hueco-1: var(--semantic-space-inline-xs);
+  --cast-hueco-2: var(--semantic-space-inline-sm);
+  --cast-radio: var(--semantic-border-radius-default);
+  --cast-redondo: var(--semantic-border-radius-full);
+  --cast-rapido: var(--semantic-duration-fast);
+  --cast-cabecera: var(--component-app-shell-header-height);
+  --cast-lateral-borde: var(--component-app-shell-sidebar-padding);
+  --cast-notas-ancho: var(--cast-p-notas, 20rem);
+  --cast-carta-alto: var(--cast-p-carta, auto);
+  --cast-tirador: 0.75rem;
+  --cast-escena-alto: 20rem;
+  --cast-fila: 1.125rem;
+  --cast-x: 0%; // posicion y ancho en el tiempo: los pone js/carta.js
+  --cast-w: 0%;
+  --cast-titulo-fila: 5.5rem;
+  --cast-control: 2.25rem;
+
+  @media (pointer: coarse) {
+    --cast-control: 2.75rem;
+    --cast-tirador: 1.5rem;
+  }
+}
+
+:root[data-lateral-cerrado] { // fuera de la capa: los tokens del tema tampoco estan en ninguna
+  @include breakpoint(tablet) { --component-app-shell-sidebar-padding: 0rem; }
+}
+
+@layer syx.app {
+  /* syx-reuse: checked org-app-shell, layout-grid — needs a fixed-height work table: tools, stage, notes, transport, sheet */
+  .cast-mesa {
+    @include relative();
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    min-block-size: calc(100dvh - var(--cast-cabecera));
+
+    @include breakpoint(laptop) {
+      grid-template-columns: minmax(0, 1fr) var(--cast-notas-ancho);
+      grid-template-rows: auto minmax(12rem, 1fr) auto var(--cast-carta-alto);
+      block-size: calc(100dvh - var(--cast-cabecera));
+    }
+  }
+
+  /* syx-reuse: checked layout-cluster, mol-btn-group — needs a full-width ruled strip for tool groups */
+  .cast-barra {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cast-hueco-1) var(--cast-hueco-2);
+    align-items: center;
+    padding: var(--cast-hueco-1) var(--cast-hueco-2);
+    background-color: var(--cast-papel);
+    border-block-end: var(--cast-trazo) solid var(--cast-borde);
+
+    @include breakpoint(laptop) {
+      grid-column: 1 / -1;
+    }
+
+    // En el movil, una sola fila que se desliza: la escena tiene que verse sin bajar
+    &--vista {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+
+      > * { flex-shrink: 0; }
+
+      @include breakpoint(tablet) {
+        flex-wrap: wrap;
+        overflow-x: visible;
+      }
+    }
+
+    &--transporte {
+      @include breakpoint(laptop) { grid-row: 3; }
+
+      border-block-start: var(--cast-trazo) solid var(--cast-borde);
+    }
+  }
+
+  /* syx-reuse: checked org-app-shell, atom-separator — needs draggable panel edges with keyboard support */
+  .cast-tirador {
+    display: none;
+    z-index: 2;
+    touch-action: none;
+    border-radius: var(--cast-redondo);
+
+    // La linea, que aparece al pasar por encima, y el asa, que siempre se ve
+    &::before,
+    &::after {
+      @include absolute(0, 0, 0, 0);
+      margin: auto;
+      content: "";
+      border-radius: var(--cast-redondo);
+      @include transition(background-color var(--cast-rapido));
+    }
+
+    &::after { background-color: var(--cast-borde-control); }
+
+    &:hover::before,
+    &:active::before { background-color: var(--cast-futuro); }
+
+    &:hover::after,
+    &:active::after { background-color: var(--cast-futuro); }
+
+    &:focus-visible { @include focus-ring($offset: 0); }
+
+    &--lateral,
+    &--notas {
+      inline-size: var(--cast-tirador);
+      cursor: col-resize;
+
+      &::before { inline-size: var(--cast-trazo-fuerte); }
+
+      &::after {
+        inline-size: calc(2 * var(--cast-trazo-fuerte));
+        block-size: 2.5rem;
+      }
+    }
+
+    &--lateral {
+      @include breakpoint(tablet) {
+        @include absolute($top: 0, $bottom: 0, $left: 0);
+        display: block;
+        transform: translateX(-50%);
+      }
+    }
+
+    &--notas {
+      @include breakpoint(laptop) {
+        @include relative();
+        display: block;
+        grid-row: 2;
+        grid-column: 2;
+        justify-self: start;
+        transform: translateX(-50%);
+      }
+    }
+
+    &--carta {
+      block-size: var(--cast-tirador);
+      cursor: row-resize;
+
+      &::before { block-size: var(--cast-trazo-fuerte); }
+
+      &::after {
+        inline-size: 2.5rem;
+        block-size: calc(2 * var(--cast-trazo-fuerte));
+      }
+
+      @include breakpoint(laptop) {
+        @include relative();
+        display: block;
+        grid-row: 3; // el borde de arriba de todo el panel inferior, con los mandos
+        grid-column: 1 / -1;
+        align-self: start;
+        transform: translateY(-50%);
+      }
+    }
+
+    @media (forced-colors: active) {
+      &::after { background-color: ButtonText; }
+    }
+  }
+
+  // Panel cerrado: queda el asa, por dentro del borde
+  :root[data-lateral-cerrado] {
+    @include breakpoint(tablet) {
+      .cast-lateral { display: none; }
+      .cast-tirador--lateral { transform: none; }
+    }
+  }
+
+  :root[data-notas-cerrado] {
+    @include breakpoint(laptop) {
+      .cast-panel { display: none; }
+      .cast-tirador--notas { transform: translateX(-100%); }
+    }
+  }
+
+  :root[data-carta-cerrado] {
+    @include breakpoint(laptop) {
+      .cast-carta { display: none; }
+    }
+  }
+
+  :root[data-arrastra] { user-select: none; }
+
+  /* syx-reuse: checked org-app-shell__link — needs its text to end in an ellipsis when the column is narrow */
+  .cast-recorte {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* syx-reuse: checked atom-radio, mol-tabs, mol-btn-group — needs a compact one-of-many strip with native radios */
+  .cast-opciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cast-hueco-1);
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    border: 0;
+
+    &__titulo {
+      @include sr-only();
+    }
+
+    &__pista {
+      display: flex;
+      overflow: hidden;
+      border: var(--cast-trazo) solid var(--cast-borde-control);
+      border-radius: var(--cast-radio);
+
+      &:focus-within:has(:focus-visible) {
+        @include focus-ring();
+      }
+    }
+
+    &__opcion {
+      @include relative();
+      display: inline-flex;
+      align-items: center;
+      min-block-size: var(--cast-control);
+      padding-inline: var(--cast-hueco-1);
+      font-size: var(--cast-letra);
+      color: var(--cast-texto);
+      cursor: pointer;
+      @include transition(background-color var(--cast-rapido));
+
+      & + & {
+        border-inline-start: var(--cast-trazo) solid var(--cast-borde);
+      }
+
+      &:hover {
+        background-color: var(--cast-mesa);
+      }
+
+      &:has(:checked) {
+        color: var(--cast-activo-tinta);
+        background-color: var(--cast-activo);
+      }
+
+      @media (forced-colors: active) {
+        &:has(:checked) {
+          outline: var(--cast-trazo-fuerte) solid Highlight;
+          outline-offset: calc(-1 * var(--cast-trazo-fuerte));
+        }
+      }
+    }
+
+    &__radio {
+      @include absolute(0, 0, 0, 0);
+      inline-size: 100%;
+      block-size: 100%;
+      margin: 0;
+      cursor: pointer;
+      opacity: 0;
+    }
+  }
+
+  /* syx-reuse: checked mol-card — needs a canvas surface with registration holes, the animator's paper */
+  .cast-escena {
+    @include relative();
+    display: flex;
+    flex-direction: column;
+    min-block-size: var(--cast-escena-alto);
+    overflow: hidden;
+    background-color: var(--cast-mesa);
+
+    @include breakpoint(laptop) {
+      grid-row: 2;
+      grid-column: 1;
+      min-block-size: 0;
+    }
+
+    &__lienzo {
+      @include absolute(0, 0, 0, 0);
+      display: block;
+      inline-size: 100%;
+      block-size: 100%;
+      touch-action: none;
+      cursor: grab;
+
+      &:active { cursor: grabbing; }
+
+      &:focus-visible {
+        @include focus-ring($offset: calc(-1 * var(--cast-trazo-fuerte)));
+      }
+    }
+
+    &__troquel {
+      @include absolute($top: var(--cast-hueco-2), $left: 50%);
+      display: flex;
+      gap: calc(4 * var(--cast-hueco-2));
+      align-items: center;
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+
+    &__agujero {
+      block-size: var(--cast-hueco-1);
+      inline-size: calc(2.5 * var(--cast-hueco-2));
+      background-color: var(--cast-papel);
+      border: var(--cast-trazo) solid var(--cast-borde);
+      border-radius: var(--cast-redondo);
+
+      &--centro {
+        block-size: var(--cast-hueco-2);
+        inline-size: var(--cast-hueco-2);
+      }
+    }
+
+    &__leyenda {
+      @include absolute($top: var(--cast-hueco-1), $left: var(--cast-hueco-2));
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 var(--cast-hueco-2);
+      margin: 0;
+      font-size: var(--cast-letra);
+      color: var(--cast-grafito);
+      pointer-events: none;
+    }
+
+    &__muestra {
+      display: inline-block;
+      inline-size: var(--cast-hueco-2);
+      margin-inline-end: var(--cast-hueco-1);
+      vertical-align: middle;
+      border-block-end: var(--cast-trazo-fuerte) solid var(--cast-futuro);
+
+      &--pasado { border-color: var(--cast-pasado); }
+    }
+
+    &__espera {
+      position: relative;
+      margin: auto;
+      padding: var(--cast-hueco-2);
+      background-color: var(--cast-papel);
+      border: var(--cast-trazo) solid var(--cast-borde);
+      border-radius: var(--cast-radio);
+    }
+  }
+
+  /* syx-reuse: checked atom-title — needs a live frame counter with fixed-width digits */
+  .cast-contador {
+    display: flex;
+    gap: var(--cast-hueco-1);
+    align-items: center;
+    margin: 0;
+    font-size: var(--cast-letra);
+    font-variant-numeric: tabular-nums;
+    color: var(--cast-texto);
+
+    &__resto {
+      display: grid;
+      min-inline-size: 8rem;
+      line-height: 1.3;
+    }
+
+    &__cifra {
+      min-inline-size: 2ch;
+      font-family: var(--cast-cifras);
+      font-size: var(--cast-contador);
+      line-height: 1;
+      text-align: start;
+      color: var(--cast-grafito);
+    }
+  }
+
+  /* syx-reuse: checked mol-card, atom-list — needs a scrolling side column for review notes */
+  .cast-panel {
+    display: flex;
+    flex-direction: column;
+    min-block-size: 0;
+    overflow-y: auto;
+    background-color: var(--cast-papel);
+    border-block-start: var(--cast-trazo) solid var(--cast-borde);
+
+    @include breakpoint(laptop) {
+      grid-row: 2;
+      grid-column: 2;
+      border-block-start: 0;
+      border-inline-start: var(--cast-trazo) solid var(--cast-borde);
+    }
+
+    &__bloque {
+      display: grid;
+      gap: var(--cast-hueco-1);
+      align-content: start;
+      justify-items: start;
+      padding: var(--cast-hueco-2);
+
+      & + & { border-block-start: var(--cast-trazo) solid var(--cast-borde); }
+
+      // Las notas se deslizan; lo de guardar se queda siempre a la vista
+      &--notas {
+        @include breakpoint(laptop) {
+          flex: 1;
+          min-block-size: 10.5rem;
+          overflow-y: auto;
+        }
+      }
+    }
+
+    &__cabeza {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--cast-hueco-2);
+      align-items: baseline;
+    }
+
+    &__botones {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(7.5rem, 100%), 1fr));
+      gap: var(--cast-hueco-1);
+      inline-size: 100%;
+    }
+
+    &__campo {
+      display: grid;
+      gap: var(--cast-hueco-1);
+      justify-items: start;
+      inline-size: 100%;
+    }
+
+    &__texto {
+      margin: 0;
+      font-size: var(--cast-letra);
+      color: var(--cast-texto);
+    }
+  }
+
+  /* syx-reuse: checked atom-list, org-app-shell__link — needs rows with a frame number, a title and a note that jump in time */
+  .cast-lista {
+    display: grid;
+    inline-size: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    &__fila {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: start;
+      border-block-end: var(--cast-trazo) solid var(--cast-raya);
+    }
+
+    &__salto {
+      display: grid;
+      grid-template-columns: 4ch minmax(0, 1fr);
+      gap: 0 var(--cast-hueco-1);
+      min-block-size: var(--cast-control);
+      align-content: center;
+      padding: var(--cast-hueco-1);
+      font: inherit;
+      font-size: var(--cast-letra);
+      text-align: start;
+      color: var(--cast-texto);
+      cursor: pointer;
+      background: none;
+      border: 0;
+
+      &:hover { background-color: var(--cast-hueco); }
+
+      &:focus-visible {
+        @include focus-ring($offset: calc(-1 * var(--cast-trazo-fuerte)));
+      }
+
+      &[aria-current="true"] {
+        box-shadow: inset var(--cast-trazo-fuerte) 0 0 var(--cast-futuro);
+      }
+    }
+
+    &__cifra {
+      font-family: var(--cast-cifras);
+      color: var(--cast-grafito);
+    }
+
+    &__nombre {
+      overflow-wrap: anywhere;
+      color: var(--cast-grafito);
+    }
+
+    &__nota {
+      grid-column: 2;
+      line-height: 1.4;
+    }
+
+    // En el movil, los compases son una fila que se desliza, sin la nota
+    &--tira {
+      display: flex;
+      overflow-x: auto;
+
+      @include breakpoint(tablet) {
+        display: grid;
+        overflow-x: visible;
+      }
+
+      > * {
+        flex-shrink: 0;
+        grid-template-columns: auto;
+        border-block-end: 0;
+
+        @include breakpoint(tablet) { border-block-end: var(--cast-trazo) solid var(--cast-raya); }
+      }
+
+      .cast-lista__salto {
+        grid-template-columns: auto auto;
+
+        @include breakpoint(tablet) { grid-template-columns: 4ch minmax(0, 1fr); }
+      }
+
+      .cast-lista__nota {
+        display: none;
+
+        @include breakpoint(tablet) { display: block; }
+      }
+    }
+  }
+
+  /* syx-reuse: checked atom-table, atom-progress — needs an exposure sheet: rows of keys over time with a scrubber */
+  .cast-carta {
+    @include relative();
+    padding: var(--cast-hueco-1) calc(1.5 * var(--cast-hueco-2)) var(--cast-hueco-2) var(--cast-hueco-2);
+    overflow: hidden;
+    font-size: var(--cast-letra-min);
+    color: var(--cast-texto);
+    background-color: var(--cast-papel);
+
+    @include breakpoint(laptop) {
+      grid-row: 4;
+      grid-column: 1 / -1;
+      overflow-y: auto;
+    }
+
+    // Con mas alto, crecen las filas de las claves; con menos, se desliza
+    &__filas {
+      @include relative();
+      display: grid;
+      grid-template-rows: calc(1.6 * var(--cast-fila)) var(--cast-fila);
+      grid-auto-rows: minmax(var(--cast-fila), 1fr);
+      min-block-size: 100%;
+      grid-template-columns: var(--cast-titulo-fila) minmax(0, 1fr);
+    }
+
+    &__titulo {
+      display: flex;
+      align-items: center;
+      min-block-size: var(--cast-fila);
+      white-space: nowrap;
+
+      &--alta { min-block-size: calc(1.6 * var(--cast-fila)); }
+    }
+
+    &__pista {
+      @include relative();
+      background-image: linear-gradient(var(--cast-raya), var(--cast-raya));
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: 100% var(--cast-trazo);
+
+      &--lisa { background-image: none; }
+    }
+
+    &__compas {
+      @include absolute($top: 0, $bottom: 0);
+      inset-inline-start: var(--cast-x);
+      inline-size: var(--cast-w);
+      padding: 0;
+      overflow: hidden;
+      font: inherit;
+      font-size: var(--cast-letra);
+      text-align: start;
+      white-space: nowrap;
+      color: var(--cast-grafito);
+      cursor: pointer;
+      background-color: var(--cast-compas);
+      border: var(--cast-trazo) solid var(--cast-compas-borde);
+      border-radius: var(--cast-radio);
+      container-type: inline-size;
+
+      &:hover { border-color: var(--cast-pasado); }
+
+      &[aria-current="true"] {
+        font-weight: 500;
+        border-color: var(--cast-grafito);
+      }
+
+      &:focus-visible {
+        @include focus-ring($offset: calc(-1 * var(--cast-trazo-fuerte)));
+      }
+    }
+
+    // Donde no cabe el nombre no se corta: queda el bloque, y el nombre en el aviso y en la lista
+    &__rotulo {
+      display: block;
+      padding-inline: var(--cast-hueco-1);
+      overflow: hidden;
+      text-overflow: ellipsis;
+
+      @container (max-width: 2.5rem) { @include sr-only(); }
+    }
+
+    &__numero {
+      @include absolute($top: 0);
+      inset-inline-start: var(--cast-x);
+      font-family: var(--cast-cifras);
+      transform: translateX(-50%);
+    }
+
+    &__clave {
+      @include absolute($top: 50%);
+      inset-inline-start: var(--cast-x);
+      inline-size: var(--cast-hueco-1);
+      block-size: var(--cast-hueco-1);
+      background-color: var(--cast-grafito);
+      border-radius: var(--cast-redondo);
+      transform: translate(-50%, -50%);
+
+      &--nota {
+        background-color: var(--cast-futuro);
+        border-radius: 0;
+      }
+
+      @media (forced-colors: active) { background-color: CanvasText; }
+    }
+
+    // Capa comun a todas las filas: tramo, cabezal y mando
+    &__tiempo {
+      @include absolute($top: 0, $right: 0, $bottom: 0);
+      inset-inline-start: var(--cast-titulo-fila);
+      pointer-events: none;
+    }
+
+    &__fuera {
+      @include absolute($top: 0, $bottom: 0);
+      inset-inline-start: var(--cast-x);
+      inline-size: var(--cast-w);
+      background-color: var(--cast-hueco);
+      opacity: 0.7;
+    }
+
+    &__cabezal {
+      @include absolute($top: 0, $bottom: 0);
+      inset-inline-start: var(--cast-x);
+      border-inline-start: var(--cast-trazo-fuerte) solid var(--cast-futuro);
+      transform: translateX(-50%);
+    }
+
+    &__mando {
+      @include absolute($right: 0, $bottom: 0);
+      inset-block-start: calc(1.6 * var(--cast-fila));
+      inset-inline-start: 0;
+      inline-size: 100%;
+      margin: 0;
+      pointer-events: auto;
+      cursor: ew-resize;
+      opacity: 0;
+    }
+
+    &__tiempo:has(:focus-visible) {
+      @include focus-ring();
+    }
+  }
+
+  /* syx-reuse: checked org-app-shell__brand — needs the hand-lettered wordmark in the heading face */
+  .cast-marca {
+    margin: 0;
+    font-family: var(--cast-rotulo);
+    font-size: var(--cast-contador);
+    font-weight: 400;
+    line-height: 1;
+    color: var(--cast-grafito);
+  }
+
+  /* syx-reuse: checked atom-title — needs the one-line description beside the wordmark */
+  .cast-lema {
+    display: none;
+    margin: 0;
+    font-size: var(--cast-letra);
+    color: var(--cast-texto);
+
+    @include breakpoint(tablet) { display: block; }
+  }
+
+  /* syx-reuse: checked org-app-shell__nav, mol-card — needs a contact sheet of faces that fits in the side column */
+  .cast-reparto {
+    display: flex;
+    gap: var(--cast-hueco-1);
+    margin: 0;
+    padding: var(--cast-foco);
+    overflow-x: auto;
+    list-style: none;
+
+    @include breakpoint(tablet) {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(2.75rem, 1fr));
+      overflow-x: visible;
+    }
+
+    &__enlace {
+      display: grid;
+      gap: calc(var(--cast-hueco-1) / 2);
+      justify-items: center;
+      min-inline-size: var(--cast-foto);
+
+      @include breakpoint(tablet) { min-inline-size: 0; }
+
+      font-size: var(--cast-letra-min);
+      color: var(--cast-texto);
+      text-decoration: none;
+      border-radius: var(--cast-radio);
+
+      &:hover { color: var(--cast-grafito); }
+
+      &:focus-visible { @include focus-ring(); }
+
+      &[aria-current="page"] {
+        font-weight: 500;
+        color: var(--cast-grafito);
+      }
+    }
+
+    &__foto {
+      display: grid;
+      place-items: center;
+      inline-size: 100%;
+      aspect-ratio: 1;
+      overflow: hidden;
+      font-family: var(--cast-rotulo);
+      font-size: var(--cast-contador);
+      background-color: var(--cast-papel);
+      border: var(--cast-trazo) solid var(--cast-borde);
+      border-radius: var(--cast-radio);
+
+      .cast-reparto__enlace:hover & { border-color: var(--cast-borde-control); }
+
+      .cast-reparto__enlace[aria-current="page"] & {
+        border-color: var(--cast-futuro);
+        box-shadow: inset 0 calc(-1 * var(--cast-trazo-fuerte)) 0 var(--cast-futuro);
+      }
+    }
+
+    &__imagen {
+      display: block;
+      inline-size: 100%;
+      block-size: auto;
+      @include transition(transform var(--cast-rapido));
+
+      .cast-reparto__enlace:hover & { transform: scale(1.05); }
+    }
+  }
+
+  /* syx-reuse: checked mol-disclosure — needs hiding where there is no keyboard */
+  .cast-atajos {
+    display: none;
+
+    @include breakpoint(tablet) {
+      @media (pointer: fine) { display: block; }
+    }
+  }
+
+  /* syx-reuse: checked atom-btn--circle — needs the play button to give under the finger */
+  .cast-play {
+    @include transition(transform var(--cast-rapido));
+
+    &:active { transform: scale(0.94); }
+  }
+
+  /* syx-reuse: checked org-app-shell__sidebar — needs the column to reach the floor when its content is short */
+  .cast-lateral {
+    @include breakpoint(tablet) {
+      min-block-size: calc(100dvh - var(--cast-cabecera) - 2 * var(--cast-lateral-borde));
+    }
+  }
+
+  /* syx-reuse: checked layout-stack — needs sidebar groups separated by a rule */
+  .cast-grupo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--cast-hueco-1);
+    margin-block-end: var(--cast-hueco-1);
+
+    @include breakpoint(tablet) {
+      margin-block-end: var(--cast-hueco-2);
+
+      --semantic-space-inline-xs: 0rem; // la separacion de los enlaces de org-app-shell: pegados, caben los compases
+    }
+
+    &__titulo {
+      margin: 0;
+      padding-inline: var(--cast-hueco-1);
+      font-family: var(--cast-rotulo);
+      font-size: var(--cast-rotulo-grupo);
+      font-weight: 400;
+      color: var(--cast-grafito);
+
+      &--panel { padding-inline: 0; }
+      &--oculto { @include sr-only(); }
+    }
+  }
+
+  /* syx-reuse: checked atom-icon — needs play and pause glyphs, which SYX icons do not include */
+  .cast-glifo {
+    inline-size: 1em;
+    block-size: 1em;
+    fill: currentColor;
+  }
+}

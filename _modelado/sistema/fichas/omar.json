@@ -1,0 +1,19 @@
+{
+  "desc": "Hombre, 56, origen marroquí",
+  "voz": "grave",
+  "piel": [214, 168, 128],
+  "labio": [186, 120, 102],
+  "iris": [88, 66, 36],
+  "pelo": [120, 116, 112],
+  "ceja_color": [64, 56, 52],
+  "barba": 1,
+  "bigote": 0.95,
+  "barba_grosor": 0.07,
+  "cuello": 1.08,
+  "orejas": 0.95,
+  "ceja": 1.35,
+  "arrugas": 1,
+  "pos": [-5.0, 8.5, 0],
+  "craneo": {"c_redondo": 1, "c_nuca": 0.35, "c_frente": 0.2},
+  "E": {"pm_fina": 1, "p_picos": -1, "p_alto_sup": -0.2, "p_alto_inf": -1, "o_parpado": 0.6, "o_bolsa": 1, "r_labios_gruesos": -0.5, "r_boca_ancha": 0.4, "r_mejillas": 0.6, "r_mandibula_ancha": 0.3, "r_papada": 0.5, "r_nariz_ancha": 0.35, "n_punta_bola": 1, "r_arco_cejas": 0.6, "r_nariz_corta": 0.2, "up": 24, "low": -28, "comisura": 0.55, "mejilla": 0.5, "int": 0.2, "arco": 0.3}
+}
