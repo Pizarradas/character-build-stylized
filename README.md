@@ -1,74 +1,76 @@
-# Personajes estilizados y CAST
+# Stylized characters and CAST
 
-Sistema para crear, animar y revisar personajes 3D estilizados. Cada personaje sale de una ficha de texto y de una cabeza matriz común; la animación se escribe como datos, se comprueba contra los 12 principios y se revisa en un visor web propio.
+A system for creating, animating and reviewing stylized 3D characters. Each character comes from a text spec sheet and a shared master head; animation is written as data, checked against the 12 principles and reviewed in a purpose-built web viewer.
 
-![Los doce personajes del reparto](docs/img/reparto.jpg)
+![The twelve characters in the cast](docs/img/reparto.jpg)
 
-| Parte | Qué hace | Tecnología |
+| Part | What it does | Technology |
 |---|---|---|
-| **Sistema de personajes** (`_modelado/sistema`) | Construye los personajes, los anima, los comprueba y los exporta | Python dentro de Blender 5.2 |
-| **CAST** (`cast`) | *Character Animation Screening Tool*: revisión fotograma a fotograma, con notas, voz guía y salida de vídeo | three.js y SYX, sin paso de compilación para usarlo |
+| **Character system** (`_modelado/sistema`) | Builds, animates, checks and exports the characters | Python inside Blender 5.2 |
+| **CAST** (`cast`) | *Character Animation Screening Tool*: frame-by-frame review, with notes, guide voice and video output | three.js and SYX, no build step needed to use it |
 
-![CAST, el visor de revisión](docs/img/cast.jpg)
+![CAST, the review viewer](docs/img/cast.jpg)
 
-## Empezar
+## Getting started
 
-Necesitas Windows, [Blender 5.2](https://www.blender.org/download/), [Node.js](https://nodejs.org) 18 o posterior y Git LFS. La instalación completa está en [docs/instalacion.md](docs/instalacion.md).
+You need Windows, [Blender 5.2](https://www.blender.org/download/), [Node.js](https://nodejs.org) 18 or later and Git LFS. Full installation steps are in [docs/instalacion.md](docs/instalacion.md) (in Spanish).
 
 ```bat
 git lfs install
-git clone <url-del-repositorio> personajes
+git clone https://github.com/Pizarradas/character-build-stylized.git personajes
 cd personajes
 _modelado\sistema\herramientas\exporta.cmd vera
 cast\abrir-cast.cmd
 ```
 
-`exporta.cmd` genera el modelo que lee el visor: los modelos no están en el repositorio porque se regeneran. Sin nombres, exporta los doce.
+`exporta.cmd` generates the model the viewer reads: models are not in the repository because they can be regenerated. Without names, it exports all twelve.
 
-Para trabajar en Blender, abre `personajes.blend` y, en la consola de Python:
+To work in Blender, open `personajes.blend` and, in the Python console:
 
 ```python
 import sys; sys.path.insert(0, bpy.path.abspath("//_modelado/sistema"))
 import personajes as P
 
-P.lista()                                   # el reparto
+P.lista()                                   # the cast
 P.ficha_nueva("noa", desde="priya", peinado="mono")
 P.crear("noa")
-P.ensayo("noa")                             # le pone los gestos y las tomas de vera
-P.actualiza("noa")                          # tras cambiar su ficha o una toma
-P.comprueba("noa")                          # {} = todo correcto
-P.web("noa")                                # la lleva a CAST
+P.ensayo("noa")                             # gives her Vera's gestures and takes
+P.actualiza("noa")                          # after changing her spec sheet or a take
+P.comprueba("noa")                          # {} = all good
+P.web("noa")                                # sends her to CAST
 ```
 
-## Documentación
+## Documentation
 
-| Quiero… | Documento |
+The guides, like the function names, are in Spanish.
+
+| I want to… | Document |
 |---|---|
-| Instalarlo y comprobar que funciona | [Instalación](docs/instalacion.md) |
-| Entender cómo encajan las piezas y por qué | [Arquitectura](docs/arquitectura.md) |
-| Saber qué ejecutar tras un cambio | [Flujo de cambios](docs/procesos.md#qué-ejecuto-según-lo-que-he-cambiado) |
-| Hacer algo concreto, paso a paso | [Procesos](docs/procesos.md) |
-| Buscar una función `P.…` | [Referencia](docs/referencia.md) |
-| Saber qué contiene cada archivo de datos | [Formatos](docs/formatos.md) |
-| Resolver un fallo o conocer los límites | [Problemas](docs/problemas.md) |
-| Rasgos, campos de la ficha y nombres, en detalle | [Sistema de personajes](_modelado/sistema/LEEME.md) |
-| Animar bien un plano | [Guía de animación](_modelado/sistema/ANIMACION.md) |
-| Usar el visor | [CAST](cast/LEEME.md) |
-| Hacer cambios y subirlos | [Contribuir](CONTRIBUTING.md) |
-| Ver qué ha cambiado | [Historial](CHANGELOG.md) |
+| Install it and check that it works | [Installation](docs/instalacion.md) |
+| Understand how the pieces fit together, and why | [Architecture](docs/arquitectura.md) |
+| Know what to run after a change | [Change workflow](docs/procesos.md#qué-ejecuto-según-lo-que-he-cambiado) |
+| Do something specific, step by step | [Processes](docs/procesos.md) |
+| Look up a `P.…` function | [Reference](docs/referencia.md) |
+| Know what each data file contains | [Formats](docs/formatos.md) |
+| Fix a problem or learn the limits | [Troubleshooting](docs/problemas.md) |
+| See traits, spec sheet fields and names in detail | [Character system](_modelado/sistema/LEEME.md) |
+| Animate a shot well | [Animation guide](_modelado/sistema/ANIMACION.md) |
+| Use the viewer | [CAST](cast/LEEME.md) |
+| Make changes and submit them | [Contributing](CONTRIBUTING.md) |
+| See what has changed | [Changelog](CHANGELOG.md) |
 
-## Carpetas
+## Folders
 
 ```
-personajes.blend         la escena: matriz, reparto y fuentes
-head.blend               modelado original a mano del que nació la matriz
-_modelado/sistema/       generador, fichas, tomas y comprobaciones
-cast/                    visor web
-docs/                    documentación general
+personajes.blend         the scene: master head, cast and sources
+head.blend               original hand-made model the master head came from
+_modelado/sistema/       generator, spec sheets, takes and checks
+cast/                    web viewer
+docs/                    general documentation
 ```
 
-`_modelado/copias`, `_modelado/laminas`, `_modelado/_archivo`, `cast/modelos` (salvo el índice y los retratos) y `cast/salida` solo existen en local.
+`_modelado/copias`, `_modelado/laminas`, `_modelado/_archivo`, `cast/modelos` (except the index and the portraits) and `cast/salida` exist only locally.
 
-## Licencias
+## Licences
 
-El proyecto se publica con licencia [MIT](LICENSE). El material de terceros conserva la suya: está en [docs/terceros.md](docs/terceros.md).
+The project is released under the [MIT](LICENSE) licence. Third-party material keeps its own: see [docs/terceros.md](docs/terceros.md).
